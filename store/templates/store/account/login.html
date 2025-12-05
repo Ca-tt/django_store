@@ -1,0 +1,52 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;200;300;400;500;700;900&display=swap" />
+    <link rel="stylesheet" href="{% static 'css/libs/bootstrap.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/templatemo.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/libs/fontawesome.min.css' %}" />
+
+    <link rel="stylesheet" href="{% static 'css/pages/login.css' %}" />
+    <script src="{% static 'js/pages/login.js' %}" defer></script>
+  </head>
+  <body>
+    {% include 'store/parts/layout/header.html' %}
+
+    <div class="wrapper">
+      <div class="login-container">
+        <section>
+          <h1>Welcome to {{ website_config.site_name }}</h1>
+          <h4 class="fw-light mb-3">{{ website_config.tagline }}</h4>
+
+          {# form #}
+          <form method="POST" action="{% url 'account_login' %}" class="form">
+            {% csrf_token %}
+            {{ form.login }}
+            {{ form.password }}
+            <button type="submit" id="login-button">Login | Register</button>
+          </form>
+          {# ! next things to do: 1) add google button 2) add logout page https://codepen.io/Marem/pen/BWqgOr  #}
+        </section>
+      </div>
+
+      <ul class="bg-bubbles">
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+      </ul>
+    </div>
+  </body>
+</html>
