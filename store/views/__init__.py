@@ -1,3 +1,6 @@
-from .profile_views import *
-from .product_views import *
-from .profile_views import *
+from store.views.static_views import *
+from store.views.functional_views import *
+
+from store.views.single_views import *
+from store.views.list_views import *
+

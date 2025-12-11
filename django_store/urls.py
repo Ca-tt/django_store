@@ -14,6 +14,7 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+
 from django.contrib import admin
 from django.urls import path, include
 from store.config.config import WebsiteSettings
@@ -21,21 +22,15 @@ from store.config.config import WebsiteSettings
 from django.conf import settings
 from django.conf.urls.static import static
 
-handler404 = "store.views.page_views.not_found_404"
+handler404 = "store.views.not_found_404"
 
 urlpatterns = [
-    path('', include('store.urls')),  
-
-    path('user/', include('allauth.urls')),  
-    
-    #! next big things to do:
-    #! 1) gather login and signup functionality into one page
-    #! 2) add google auth button -> and google auth
-    
-    path(WebsiteSettings.admin_url, admin.site.urls),
+    path("", include("store.urls")),
+    path("admin/", admin.site.urls),
+    path("account/", include(("allauth.urls"))),
     path("__reload__/", include("django_browser_reload.urls")),
 ]
 
-#? development
+# ? development
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

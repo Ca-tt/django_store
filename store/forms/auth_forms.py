@@ -19,9 +19,14 @@ class CustomLoginForm(LoginForm):
             {"placeholder": "Password", "class": "form-control"}
         )
 
+    def clean(self):
+        try:
+            return super().clean()
+        except Exception:
+            self.add_error(None, "Invalid login or password.")
+            raise
+
     def login(self, *args, **kwargs):
-
         # Add your own processing here.
-
         # You must return the original result.
         return super().login(*args, **kwargs)
