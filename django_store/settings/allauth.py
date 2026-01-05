@@ -10,8 +10,8 @@ ACCOUNT_DEFAULT_HTTP_PROTOCOL = "http"
 SOCIALACCOUNT_PROVIDERS = {
     "google": {
         "APP": {
-            "client_id": "742675773690-dhqo9kdl58c0tea5jgm5uu7i4sjb2icp.apps.googleusercontent.com",
-            "secret": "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",
+            "client_id": "",
+            "secret": "",
             "key": "",
         },
         "AUTH_PARAMS": {
